@@ -414,7 +414,7 @@ The two CSV files were imported into Tableau and **related on `AppointmentID`**.
 | 6 | **Top 15 Neighbourhoods with Highest No-Show Rates** | Horizontal bar chart | Highest-risk neighbourhoods, limited to those with at least 100 appointments |
 | 7 | **Risk Tier Breakdown** | Stacked bar | What proportion of appointments falls into each risk tier, at a glance |
 | 8 | **Patient Filter by Risk Tier** | Detail table | Appointment-level list (Appointment ID, Neighbourhood, Prior No-Show %, Risk Tier) for drilling into individual appointments |
-| 9 | **Global Risk Tier Filter** | Multiple Values (List) Filter | Selecting **High Risk**, **Medium Risk**, **Low Risk** or **New Patient – Monitor** updates **every KPI and chart on the dashboard at once**, so a user can, for example, see the lead-time profile and the neighbourhoods of high-risk patients only. |
+| 9 | **Global Risk Tier Filter** | Multiple Values (List) Filter | Selecting High Risk, Medium Risk, Low Risk or New Patient – Monitor updates every KPI and chart on the dashboard at once, so a user can, for example, see the lead-time profile and the neighbourhoods of high-risk patients only. |
 
 #### Calculated Fields
 
@@ -433,9 +433,6 @@ ELSEIF [Lead Time Days] <= 7 THEN "Within a Week (4-7 Days)"
 ELSE "Long Lead (8+ Days)"
 END
 ```
-#### Interactivity: Global Risk Tier Filter
-
-`Risk Tier` (from the `V Appointment Risk` table) was added to Filters with **Show Filter** enabled, then set to **Apply to Worksheets → All Using Related Data Sources**. Selecting **High Risk**, **Medium Risk**, **Low Risk** or **New Patient – Monitor** updates **every KPI and chart on the dashboard at once**, so a user can, for example, see the lead-time profile and the neighbourhoods of high-risk patients only.
 
 ### 5. Business Impact & Insights
 
