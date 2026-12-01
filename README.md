@@ -4,7 +4,6 @@
 
 ![Appointment No-Show Analysis Dashboard](https://github.com/UtkarshChandra63/Patient-No-Show-Analysis/blob/main/Snapshot%20of%20the%20Tableau%20Dashboard.png)
 
-> 🔗 **Live dashboard:** *[Add your Tableau Public link here]*
 
 ---
 
