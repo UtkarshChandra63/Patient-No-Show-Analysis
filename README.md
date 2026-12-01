@@ -170,8 +170,6 @@ DELETE FROM medicalappointment WHERE lead_time_days < 0;
 
 #### Stage C: Data Exploration (7 Business Questions)
 
-Each question follows the same pattern: group the data, count appointments and no-shows, and calculate a no-show rate with `SUM(CASE WHEN no_show = 'Yes' THEN 1 ELSE 0 END) * 100 / COUNT(*)`.
-
 **Q1. What's our overall no-show rate?**
 
 Calculated in two ways (a `GROUP BY` with a subquery for the share of the total, and a ratio of two subqueries) to cross-check the result.
@@ -416,6 +414,7 @@ The two CSV files were imported into Tableau and **related on `AppointmentID`**.
 | 6 | **Top 15 Neighbourhoods with Highest No-Show Rates** | Horizontal bar chart | Highest-risk neighbourhoods, limited to those with at least 100 appointments |
 | 7 | **Risk Tier Breakdown** | Stacked bar | What proportion of appointments falls into each risk tier, at a glance |
 | 8 | **Patient Filter by Risk Tier** | Detail table | Appointment-level list (Appointment ID, Neighbourhood, Prior No-Show %, Risk Tier) for drilling into individual appointments |
+| 9 | **Global Risk Tier Filter** | Multiple Values (List) Filter | Selecting **High Risk**, **Medium Risk**, **Low Risk** or **New Patient – Monitor** updates **every KPI and chart on the dashboard at once**, so a user can, for example, see the lead-time profile and the neighbourhoods of high-risk patients only. |
 
 #### Calculated Fields
 
@@ -434,13 +433,6 @@ ELSEIF [Lead Time Days] <= 7 THEN "Within a Week (4-7 Days)"
 ELSE "Long Lead (8+ Days)"
 END
 ```
-
-#### Top 15 Neighbourhoods: Filter Logic
-
-1. `Neighbourhood` (from the Medical Appointments table) placed on **Rows**, the `No-Show Rate` measure on **Columns**.
-2. `Neighbourhood` dragged to **Filters** → **Condition → By Formula**: `COUNTD([Appointment ID]) >= 100`, so neighbourhoods with fewer than 100 appointments are excluded (matching the `HAVING` clause in SQL).
-3. **Top → By Field:** Top 15 by `No-Show Rate`.
-
 #### Interactivity: Global Risk Tier Filter
 
 `Risk Tier` (from the `V Appointment Risk` table) was added to Filters with **Show Filter** enabled, then set to **Apply to Worksheets → All Using Related Data Sources**. Selecting **High Risk**, **Medium Risk**, **Low Risk** or **New Patient – Monitor** updates **every KPI and chart on the dashboard at once**, so a user can, for example, see the lead-time profile and the neighbourhoods of high-risk patients only.
