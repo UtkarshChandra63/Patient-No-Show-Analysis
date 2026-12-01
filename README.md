@@ -444,11 +444,10 @@ END
 4. **SMS reminders look harmful in raw numbers but help once lead time is accounted for.** A textbook example of a confounding variable, and a reminder not to take the first number at face value.
 5. **Location matters.** Several neighbourhoods, led by Santos Dumont (28.92%), sit well above the overall average.
 6. **Past behaviour predicts future behaviour.** The simple, rule-based risk score separates appointments into tiers whose actual no-show rates range from 8.66% (Low) to 31.24% (High).
-7. **Most appointments (56%) belong to patients with no prior history in the data**, so lead time and demographics are especially important for scoring first-time patients.
 
 #### Business Impact
 
-- **Targeted interventions instead of blanket ones:** staff can focus reminder calls, confirmation requests and follow-ups on the ~20% of appointments flagged High Risk, where the no-show rate is highest, rather than spreading effort evenly.
+- **Targeted interventions instead of blanket ones:** staff can focus reminder calls, confirmation requests and follow-ups on the ~20% of appointments flagged High Risk, where the no-show rate or lead-time is highest, rather than spreading effort evenly.
 - **Smarter overbooking:** knowing which slots are likely to go empty lets schedulers overbook selectively and reduce idle doctor time without overloading clinics.
 - **Better capacity planning:** the shift from 4.65% to 32.06% no-shows by lead time gives a clear, data-backed case for offering more short-notice and same-day slots.
 - **A reusable, maintainable asset:** because the logic lives in a SQL view, the risk score can feed daily reports or future dashboards without rewriting queries.
@@ -464,16 +463,6 @@ END
 4. **Engage younger patients differently:** flexible after-school or after-work hours and mobile-friendly reminders for teens and young adults.
 5. **Run neighbourhood-level outreach:** investigate access issues (transport, distance, socio-economic barriers) in the top-risk neighbourhoods.
 6. **Use the risk tiers daily:** export each day's High Risk list from `v_appointment_risk` and assign follow-up calls.
-
----
-
-## ⚠️ Limitations & Future Improvements
-
-- **Short time window:** appointment dates cover only about six weeks (April–June 2016), so "prior history" is limited and many patients appear as *New Patient – Monitor* simply because their earlier visits fall outside the data.
-- **Same-day ordering:** the window functions order by `appointmentday` (a date with no time). If a patient has two appointments on the same day, their relative order is arbitrary. Adding `appointmentid` as a tie-breaker (`ORDER BY appointmentday, appointmentid`) would make the history fully deterministic.
-- **Rule-based scoring:** the risk tiers use clear, explainable thresholds. A natural next step is a statistical or machine learning model (e.g. logistic regression in Python) that weighs age, neighbourhood, scholarship status and health conditions alongside lead time and history.
-- **Unexplored variables:** scholarship, hypertension, diabetes, alcoholism and disability could be added to the dashboard and the risk score.
-- **Saturday sample size:** with only 39 Saturday appointments, the Saturday rate shouldn't be used for decisions.
 
 ---
 
@@ -493,38 +482,13 @@ END
     └── dashboard.png                               # Screenshot of the final dashboard
 ```
 
-*(Adjust the paths above and in the README links to match how you organise your repository.)*
-
----
-
-## ▶️ How to Reproduce This Project
-
-1. **Download the dataset** from [Kaggle](https://www.kaggle.com/datasets/joniarroba/noshowappointments/data) (or use the CSV in `data/`).
-2. **Open MySQL Workbench** and create the schema:
-   ```sql
-   CREATE SCHEMA healthcare_analytics;
-   ```
-3. **Import the CSV** into a table named `medicalappointment` using *Table Data Import Wizard*.
-4. **Run** `Patient_No_Show_Analysis_SQL_Script.sql` from top to bottom to clean the data, run the exploration queries and create the `v_appointment_risk` view.
-5. **Export** the results of `SELECT * FROM medicalappointment;` and `SELECT * FROM v_appointment_risk;` as CSV files.
-6. **Open the `.twbx` file** in Tableau Desktop or Tableau Public, or connect the two CSVs yourself and relate them on `AppointmentID`.
-
 ---
 
 ## 🧠 Skills Demonstrated
 
 - **Data cleaning & transformation:** fixing column names, data types and date formats; removing invalid records; feature engineering (`lead_time_days`).
 - **Exploratory data analysis:** hypothesis-driven questions, bucketing with `CASE WHEN`, rate calculations.
-- **Advanced SQL:** CTEs, window functions (`COUNT/SUM OVER` with custom frames, `RANK`), subqueries, `NULLIF`, views.
+- **Advanced SQL:** CTEs, window functions (`COUNT/SUM OVER` with custom frames, `RANK`), subqueries, views.
 - **Analytical thinking:** spotting a confounding variable (SMS vs. lead time) and preventing data leakage in a predictive feature.
 - **Data visualisation & dashboard design:** KPI cards, calculated fields, condition and Top-N filters, cross-source filtering, layout and colour design.
 - **Business storytelling:** turning numbers into actionable recommendations for healthcare operations.
-
----
-
-## 🙋 Author
-
-**[Your Name]**
-[LinkedIn](#) · [Tableau Public](#) · [Portfolio](#) · [Email](#)
-
-*If you found this project useful, consider giving the repository a ⭐!*
