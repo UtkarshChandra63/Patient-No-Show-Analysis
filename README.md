@@ -12,18 +12,15 @@
 1. [Short Description / Purpose](#-short-description--purpose)
 2. [Tech Stack](#-tech-stack)
 3. [Data Source](#-data-source)
-4. [Project Workflow](#-project-workflow)
-5. [Features / Highlights](#-features--highlights)
+4. [Features / Highlights](#-features--highlights)
    - [Business Problem](#1-business-problem)
    - [Goal of the Project](#2-goal-of-the-project)
    - [Walkthrough of the MySQL Script](#3-walkthrough-of-the-mysql-script)
    - [Key Visuals in the Tableau Dashboard](#4-key-visuals-in-the-tableau-dashboard)
    - [Business Impact & Insights](#5-business-impact--insights)
-6. [Recommendations](#-recommendations)
-7. [Limitations & Future Improvements](#-limitations--future-improvements)
-8. [Repository Structure](#-repository-structure)
-9. [How to Reproduce This Project](#-how-to-reproduce-this-project)
-10. [Skills Demonstrated](#-skills-demonstrated)
+5. [Recommendations](#-recommendations)
+6. [Repository Structure](#-repository-structure)
+7. [Skills Demonstrated](#-skills-demonstrated)
 
 ---
 
