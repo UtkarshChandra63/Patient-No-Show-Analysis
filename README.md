@@ -469,17 +469,16 @@ END
 ## 📁 Repository Structure
 
 ```
-├── README.md
-├── data/
+├── Data/
 │   ├── KaggleV2-May-2016-Workbench-Import.csv      # Raw dataset from Kaggle
 │   ├── Medical_Appointments_Table.csv              # Cleaned table exported from MySQL
 │   └── V_Appointment_Risk_Table.csv                # Risk-scoring view exported from MySQL
-├── sql/
+├── SQL/
 │   └── Patient_No_Show_Analysis_SQL_Script.sql     # Full MySQL script (cleaning, EDA, risk view)
-├── tableau/
-│   └── Appointment_No_Show_Analysis.twbx           # Packaged Tableau workbook
-└── images/
-    └── dashboard.png                               # Screenshot of the final dashboard
+├── Tableau/
+│   └── Patient_No_Show_Analysis_Dashboard.twbx     # Packaged Tableau workbook
+├── README.md
+└── Snapshot_of_the_Tableau_Dashboard.png           # Screenshot of the final dashboard
 ```
 
 ---
