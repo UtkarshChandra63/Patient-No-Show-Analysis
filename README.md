@@ -1,6 +1,6 @@
 # 🏥 Patient No-Show Analysis: No-Show Risk Prediction for Medical Appointments with SQL & Tableau
 
-**An end-to-end healthcare analytics project that takes 110,527 raw, messy appointment records through cleaning, exploration and patient-level risk scoring in MySQL, and turns them into an interactive Tableau dashboard that flags which appointments are most likely to be missed.**
+**An end-to-end healthcare analytics project that takes 110,527 raw, messy appointment records through data cleaning, data exploration and patient-level risk scoring in MySQL, and turns them into an interactive Tableau dashboard that flags which appointments are most likely to be missed.**
 
 ![Appointment No-Show Analysis Dashboard](images/dashboard.png)
 
