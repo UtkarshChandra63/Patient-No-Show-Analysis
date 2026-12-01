@@ -44,18 +44,15 @@ The raw data is cleaned and transformed in **MySQL**, explored through seven bus
 | **MySQL 8.0** | Database engine used to store, clean, transform and analyse the data |
 | **MySQL Workbench** | Schema creation, CSV import (Table Data Import Wizard), running queries and exporting result sets |
 | **SQL (Advanced)** | `ALTER TABLE`, `UPDATE`, `STR_TO_DATE`, `DATEDIFF`, `CASE WHEN`, aggregate functions, subqueries, **CTEs**, **window functions** (`COUNT() OVER`, `SUM() OVER`, `RANK() OVER`), `NULLIF`, views |
-| **Tableau Desktop / Tableau Public** | Data modelling (relating two tables), calculated fields, KPI cards, charts, filters and the final interactive dashboard |
-| **CSV** | Format for the raw dataset and for the two tables exported from MySQL into Tableau |
+| **Tableau Public** | Data modelling, calculated fields, KPI cards, charts, filters and the final interactive dashboard |
 
 ---
 
 ## 📂 Data Source
 
-**Dataset:** [Medical Appointment No Shows (Kaggle)](https://www.kaggle.com/datasets/joniarroba/noshowappointments/data) by Joni Hoppen
+**Dataset:** [Medical Appointment No Shows (Kaggle)](https://www.kaggle.com/datasets/joniarroba/noshowappointments/data)
 
-**Raw file used:** `KaggleV2-May-2016-Workbench-Import.csv`
-
-The dataset contains **110,527 medical appointments** and **14 variables** describing each patient and appointment. The most important variable is whether the patient **showed up or not**. It covers appointments scheduled between **November 2015 and June 2016** for appointment dates from **29 April 2016 to 8 June 2016**, across **81 neighbourhoods** in Vitória, Brazil, for about **62,000 unique patients**.
+The dataset contains **110,527 medical appointments** and **14 variables** describing each patient and appointment. The most important variable is whether the patient **showed up or not**. It covers appointments scheduled between **November 2015 and June 2016**, across **81 neighbourhoods** in Vitória, Brazil, for about **62,000 unique patients**.
 
 Like most real-world healthcare data, it is **messy**: column names are misspelled, dates are stored as ISO text strings (`2016-04-29T18:38:08Z`), there is an impossible negative age, and some appointments appear to be scheduled *after* the appointment itself took place.
 
@@ -87,34 +84,6 @@ Like most real-world healthcare data, it is **messy**: column names are misspell
 | `V_Appointment_Risk_Table.csv` | `SELECT * FROM v_appointment_risk;` (the risk-scoring view) | 110,521 | 9 (`patientid`, `appointmentid`, `appointmentday`, `neighbourhood`, `lead_time_days`, `prior_appointments`, `prior_no_shows`, `prior_no_show_rate`, `risk_tier`) |
 
 The two tables are related in Tableau on **`AppointmentID`**.
-
----
-
-## 🔄 Project Workflow
-
-```
-Raw Kaggle CSV (110,527 rows)
-        │
-        ▼
-MySQL: create schema → import data
-        │
-        ▼
-Data cleaning: rename columns → fix date formats & data types
-               → remove invalid age → create lead_time_days
-               → remove negative lead times        (110,521 rows)
-        │
-        ▼
-Data exploration: 7 business questions (rates, buckets, window functions)
-        │
-        ▼
-Risk scoring: CTE + window functions → v_appointment_risk view
-        │
-        ▼
-Export 2 tables as CSV → Tableau (related on AppointmentID)
-        │
-        ▼
-8 worksheets → 1 interactive dashboard with a global Risk Tier filter
-```
 
 ---
 
