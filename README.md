@@ -111,7 +111,7 @@ Hospitals usually treat every appointment the same way. Without knowing *which* 
 
 ### 3. Walkthrough of the MySQL Script
 
-The full script is in [`Patient_No_Show_Analysis_SQL_Script.sql`](SQL/Patient No Show Analysis SQL Script.sql). It runs in four stages.
+The full script is in [`Patient_No_Show_Analysis_SQL_Script.sql`](https://github.com/UtkarshChandra63/Patient-No-Show-Analysis/blob/main/SQL/Patient%20No%20Show%20Analysis%20SQL%20Script.sql). It runs in four stages.
 
 #### Stage A: Schema Setup & Data Loading
 
