@@ -2,7 +2,7 @@
 
 **An end-to-end healthcare analytics project that takes 110,527 raw, messy appointment records through data cleaning, data exploration and patient-level risk scoring in MySQL, and turns them into an interactive Tableau dashboard that flags which appointments are most likely to be missed.**
 
-![Appointment No-Show Analysis Dashboard]([images/dashboard.png](https://github.com/UtkarshChandra63/Patient-No-Show-Analysis/blob/main/Snapshot%20of%20the%20Tableau%20Dashboard.png))
+![Appointment No-Show Analysis Dashboard](https://github.com/UtkarshChandra63/Patient-No-Show-Analysis/blob/main/Snapshot%20of%20the%20Tableau%20Dashboard.png)
 
 > 🔗 **Live dashboard:** *[Add your Tableau Public link here]*
 
